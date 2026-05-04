@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyNoW - Premium Səyahət</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="flynow.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fas fa-paper-plane"></i> FlyNoW</div>
+        <nav>
+            <button onclick="sehifeniGoster('home')">Ana Səhifə</button>
+            <button onclick="sehifeniGoster('uchushlar')">Uçuşlar</button>
+            <button onclick="sehifeniGoster('oteller')">Otellər</button>
+            <button class="btn-special" onclick="sehifeniGoster('rezerv')">Bilet Al</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ANA SƏHİFƏ -->
+        <div id="home" class="bolme aktiv">
+            <div class="banner">
+                <h1>Dünyanı Bizimlə Kəşf Et</h1>
+                <p>Eksklüziv uçuşlar və lüks otellər bir klik uzaqlığında.</p>
+                <div class="axtar-paneli">
+                    <div><label>Haradan</label><input type="text" placeholder="Bakı (GYD)"></div>
+                    <div><label>Haraya</label><input type="text" placeholder="Şəhər seçin"></div>
+                    <div><label>Gediş</label><input type="date"></div>
+                    <div><label>Dönüş</label><input type="date"></div>
+                    <div><label>Sinif</label>
+                        <select>
+                            <option>Ekonom</option>
+                            <option>Biznes</option>
+                            <option>First Class</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: flex-end; flex: 1;">
+                        <button class="duyme" onclick="sehifeniGoster('uchushlar')">Axtar</button>
+                    </div>
+                </div>
+            </div>
+            <div id="map"></div>
+        </div>
+
+        <!-- UÇUŞLAR BÖLMƏSİ -->
+        <div id="uchushlar" class="bolme">
+            <h2 style="margin-bottom: 30px;"><i class="fas fa-plane"></i> Populyar İstiqamətlər</h2>
+            <div class="kart">
+                <div><h3>Bakı <i class="fas fa-arrow-right"></i> İstanbul</h3><p>15 May | 08:30</p></div>
+                <div style="text-align: right;"><p class="price-tag">180 AZN</p><button class="duyme" style="width: 120px;" onclick="biletSec('İstanbul (Uçuş)', 180)">Seç</button></div>
+            </div>
+            <div class="kart">
+                <div><h3>Bakı <i class="fas fa-arrow-right"></i> Roma</h3><p>25 İyun | 11:00</p></div>
+                <div style="text-align: right;"><p class="price-tag">520 AZN</p><button class="duyme" style="width: 120px;" onclick="biletSec('Roma (Uçuş)', 520)">Seç</button></div>
+            </div>
+            <div class="kart">
+                <div><h3>Bakı <i class="fas fa-arrow-right"></i> Dubay</h3><p>05 İyul | 22:15</p></div>
+                <div style="text-align: right;"><p class="price-tag">340 AZN</p><button class="duyme" style="width: 120px;" onclick="biletSec('Dubay (Uçuş)', 340)">Seç</button></div>
+            </div>
+        </div>
+
+        <!-- OTELLƏR BÖLMƏSİ (Düzəldildi: Ayrı bölməyə salındı) -->
+        <div id="oteller" class="bolme">
+            <h2 style="margin-bottom: 30px;"><i class="fas fa-hotel"></i> Lüks Otellər</h2>
+            <div class="hotel-grid">
+                <div class="hotel-card">
+                    <img src="Veb-programlaşdırma təqdimat şəkil 13.webp" alt="Fairmont Flame Towers">
+                    <div style="padding: 20px;">
+                        <h3>Fairmont Flame Towers</h3>
+                        <p>Baku, Azerbaijan</p>
+                        <p class="price-tag">700 AZN</p>
+                        <button class="duyme" onclick="biletSec('Fairmont Hotel', 700)">Rezerv</button>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <img src="Veb-programlaşdırma təqdimat şəkil 11.jpg" alt="Ritz-Carlton">
+                    <div style="padding: 20px;">
+                        <h3>The Ritz-Carlton</h3>
+                        <p>Dubai, UAE</p>
+                        <p class="price-tag">1200 AZN</p>
+                        <button class="duyme" onclick="biletSec('Ritz-Carlton Hotel', 1200)">Rezerv</button>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <img src="Veb-programlaşdırma təqdimat şəkil 12.jpg" alt="Marina Bay">
+                    <div style="padding: 20px;">
+                        <h3>Marina Bay Sands</h3>
+                        <p>Singapore</p>
+                        <p class="price-tag">950 AZN</p>
+                        <button class="duyme" onclick="biletSec('Marina Bay Hotel', 950)">Rezerv</button>
+                    </div>
+                </div>
+                <div class="hotel-card">
+                    <img src="Veb-programlaşdırma təqdimat şəkil 14.webp" alt="Hotel Danieli">
+                    <div style="padding: 20px;">
+                        <h3>Hotel Danieli</h3>
+                        <p>Venice, Italy</p>
+                        <p class="price-tag">580 AZN</p>
+                        <button class="duyme" onclick="biletSec('Hotel Danieli', 580)">Rezerv</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BİLET AL / REZERV SƏHİFƏSİ -->
+        <div id="rezerv" class="bolme">
+            <div class="rezerv-konteyner">
+                <div class="form-tərəf">
+                    <h2>Sərnişin Məlumatları</h2>
+                    <label>Ad və Soyad</label>
+                    <input type="text" id="ad_soyad" placeholder="Məsələn: İlahə Həsənova">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label>Sərnişin Sayı</label>
+                            <input type="number" id="sernisin_sayi" value="1" min="1">
+                        </div>
+                        <div>
+                            <label>Baqaj</label>
+                            <select id="baqaj">
+                                <option value="0">Yalnız əl yükü (0 AZN)</option>
+                                <option value="50">Standart (+23kq) - 50 AZN</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label>E-poçt</label>
+                    <input type="email" id="email" placeholder="example@mail.com">
+                    <button class="duyme" onclick="tamamla()" style="margin-top: 20px; background: #38bdf8;">Təsdiqlə</button>
+                </div>
+                <div class="xulasa-tərəf">
+                    <h3>Sifariş Xülasəsi</h3>
+                    <p id="xulasa_istiqamet" style="font-weight: 700; margin: 15px 0; color: #38bdf8;">Seçim edilməyib</p>
+                    <div style="display: flex; justify-content: space-between; border-top: 1px solid #334155; padding-top: 10px;">
+                        <p>Cəmi:</p>
+                        <p id="xulasa_qiymet" class="price-tag">0 AZN</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 FlyNoW Travel Group.</p></footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="flynow.js"></script>
+</body>
+</html>
